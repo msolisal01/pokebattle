@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto</title>
+  <link rel="icon" href="img/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <script src="js/storage.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<!-- Uso de IA: por medio de la inteligencia artificial base44 y Grok build logré organizar el 
+código de todos los archivos y verificar el funcionamiento del proyecto según lo solicitado en 
+los enunciados de la opción A-Pókemon e instrucciones generales.-->
+<body>
+  <header class="cabecera">
+    <div class="marca">
+      <img src="img/logo.png" alt="" width="40" height="40" />
+      <h1>PokéBattle</h1>
+    </div>
+    <p class="indicador-perfil" id="indicador-perfil">Sin perfil activo</p>
+    <nav class="nav" aria-label="Navegación principal">
+      <button type="button" class="boton-nav" data-vista="inicio">Inicio</button>
+      <button type="button" class="boton-nav" data-vista="equipos">Equipos</button>
+      <button type="button" class="boton-nav" data-vista="buscador">Buscador</button>
+      <button type="button" class="boton-nav" data-vista="duelo">Duelo</button>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <p class="mensaje mensaje-error" id="aviso-global" role="alert" hidden></p>
+
+    <div class="fondo-confirmacion" id="confirmacion" hidden>
+      <div class="caja-confirmacion" role="alertdialog" aria-labelledby="texto-confirmacion">
+        <p id="texto-confirmacion"></p>
+        <div class="acciones">
+          <button type="button" class="boton boton-peligro" id="confirmar-si">Sí, eliminar</button>
+          <button type="button" class="boton boton-secundario" id="confirmar-no">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="vista" id="vista-inicio" aria-labelledby="titulo-inicio">
+      <h2 id="titulo-inicio">Perfiles de entrenador</h2>
+
+      <form class="formulario" id="form-perfil" novalidate>
+        <label for="input-perfil" id="etiqueta-perfil">Nuevo perfil</label>
+        <div class="fila-formulario">
+          <input type="text" id="input-perfil" name="nombre" placeholder="Ej: Ash" required minlength="3" maxlength="20" autocomplete="off" />
+          <button type="submit" class="boton boton-principal" id="boton-perfil">Crear perfil</button>
+          <button type="button" class="boton boton-secundario" id="cancelar-perfil" hidden>Cancelar</button>
+        </div>
+        <p class="error-campo" id="error-perfil"></p>
+      </form>
+
+      <div class="lista-tarjetas" id="lista-perfiles"></div>
+    </section>
+
+    <section class="vista" id="vista-equipos" aria-labelledby="titulo-equipos" hidden>
+      <h2 id="titulo-equipos">Equipos de <span id="nombre-perfil-equipos"></span></h2>
+
+      <form class="formulario" id="form-equipo" novalidate>
+        <label for="input-equipo" id="etiqueta-equipo">Nuevo equipo</label>
+        <div class="fila-formulario">
+          <input type="text" id="input-equipo" name="nombre" placeholder="Ej: Equipo fuego" required maxlength="30" autocomplete="off" />
+          <button type="submit" class="boton boton-principal" id="boton-equipo">Crear equipo</button>
+          <button type="button" class="boton boton-secundario" id="cancelar-equipo" hidden>Cancelar</button>
+        </div>
+        <p class="error-campo" id="error-equipo"></p>
+      </form>
+
+      <div class="lista-tarjetas" id="lista-equipos"></div>
+    </section>
+
+    <section class="vista" id="vista-buscador" aria-labelledby="titulo-buscador" hidden>
+      <h2 id="titulo-buscador">Buscador de Pokémon</h2>
+
+      <form class="formulario" id="form-busqueda" novalidate>
+        <label for="input-busqueda">Nombre (en inglés) o número</label>
+        <div class="fila-formulario">
+          <input type="text" id="input-busqueda" name="consulta" placeholder="pikachu o 25" required autocomplete="off" />
+          <button type="submit" class="boton boton-principal" id="boton-busqueda">Buscar</button>
+        </div>
+        <p class="error-campo" id="error-busqueda"></p>
+      </form>
+
+      <p class="cargando" id="cargando-busqueda" role="status" hidden>Buscando Pokémon…</p>
+      <div id="contenedor-ficha"></div>
+    </section>
+
+    <section class="vista" id="vista-duelo" aria-labelledby="titulo-duelo" hidden>
+      <h2 id="titulo-duelo">Duelo</h2>
+
+      <div id="preparacion-duelo">
+        <form class="formulario" id="form-duelo" novalidate>
+          <label for="select-equipo-duelo">Eliga su equipo</label>
+          <div class="fila-formulario">
+            <select id="select-equipo-duelo" name="equipo"></select>
+            <button type="submit" class="boton boton-principal" id="boton-duelo">Iniciar duelo</button>
+          </div>
+          <p class="error-campo" id="error-duelo"></p>
+        </form>
+      </div>
+
+      <p class="cargando" id="cargando-duelo" role="status" hidden>Preparando el duelo…</p>
+
+      <div id="arena" hidden>
+        <div class="paneles-duelo">
+          <article class="panel-pokemon" id="panel-jugador" aria-label="Tu Pokémon"></article>
+          <article class="panel-pokemon panel-rival" id="panel-rival" aria-label="Pokémon rival"></article>
+        </div>
+
+        <section aria-labelledby="titulo-movimientos">
+          <h3 id="titulo-movimientos">Eliga un movimiento</h3>
+          <div class="botones-movimientos" id="botones-movimientos"></div>
+        </section>
+
+        <p class="mensaje mensaje-ok" id="resultado-duelo" role="status" hidden></p>
+        <button type="button" class="boton boton-principal" id="boton-nuevo-duelo" hidden>Nuevo duelo</button>
+
+        <section aria-labelledby="titulo-log">
+          <h3 id="titulo-log">Registro del duelo</h3>
+          <ul class="log" id="log-duelo"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; Mariana Solís, 2026 · Datos de <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokéAPI</a></p>
+  </footer>
+</body>
+</html>
